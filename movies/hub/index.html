@@ -30,6 +30,7 @@ h1 small{display:block;font:600 clamp(13px,1.3vw,16px)/1.4 Manrope,sans-serif;co
 .controls input{width:min(240px,60vw)}
 .controls .yr{display:flex;gap:6px;align-items:center}
 .controls .yr select{width:92px}
+.controls .yr #sort{width:auto}
 .controls button{cursor:pointer;font-weight:700}
 .controls button:hover{border-color:var(--mango)}
 #dir{min-width:44px}
@@ -77,8 +78,13 @@ main{max-width:1500px;margin:0 auto;padding:18px clamp(14px,3vw,36px) 60px}
   .controls label:first-child{grid-column:1/-1}
   .controls input,.controls select,.controls button{min-height:36px;font-size:14px;padding:4px 8px;width:100%}
   .controls .yr select{width:50%}
-  .count{grid-column:1/-1;font-size:14px}
-  .row,.plank{width:880px}
+  .count{grid-column:auto;font-size:14px;width:auto}
+  .shelf{overflow:visible;padding-bottom:0}
+  .row,.plank{width:auto}
+  .row{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:14px 12px 0}
+  .controls .yr #sort{width:auto;flex:1}
+  .controls .yr button{width:44px;flex:none}
+  .cap b{font-size:13px}.cap span{font-size:12px}
 }
 </style>
 </head>
@@ -94,14 +100,13 @@ main{max-width:1500px;margin:0 auto;padding:18px clamp(14px,3vw,36px) 60px}
     <label>Rating<select id="rate"><option value="">Any</option></select></label>
     <label>Language<select id="lang"><option value="">All</option></select></label>
     <label>Year<span class="yr"><select id="from" aria-label="From year"></select><select id="to" aria-label="To year"></select></span></label>
-    <label>Sort by<select id="sort">
+    <label>Sort by<span class="yr"><select id="sort">
       <option value="added">Recently added</option>
       <option value="name">Name</option>
       <option value="rating">Rating</option>
       <option value="language">Language</option>
       <option value="year">Year of release</option>
-    </select></label>
-    <button type="button" id="dir" title="Reverse the order" aria-label="Reverse the order">↓</button>
+    </select><button type="button" id="dir" title="Reverse the order" aria-label="Reverse the order">↓</button></span></label>
     <button type="button" id="clear">Clear</button>
     <div class="count" id="count" aria-live="polite"></div>
   </form>
@@ -113,7 +118,8 @@ main{max-width:1500px;margin:0 auto;padding:18px clamp(14px,3vw,36px) 60px}
 <script src="movies.js"></script>
 <script>
 const ALL = window.MOVIES || [];
-const PER_ROW = 10;
+const narrow = matchMedia('(max-width: 600px)');
+const perRow = () => (narrow.matches ? 3 : 10); // 10 a shelf, 3 on phones
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const safeUrl = (u) => (/^https:\/\//.test(u) ? u : '');
@@ -162,8 +168,9 @@ const render = () => {
   $('count').innerHTML = list.length === ALL.length ? `<b>${ALL.length}</b> titles` : `Showing <b>${list.length}</b> of ${ALL.length} titles`;
   if (!list.length) { $('racks').innerHTML = '<p class="empty">Nothing matches these filters. Try clearing them.</p>'; return; }
   let html = '';
-  for (let i = 0; i < list.length; i += PER_ROW) {
-    html += `<section class="shelf"><i class="side l"></i><i class="side r"></i><div class="row">${list.slice(i, i + PER_ROW).map(tile).join('')}</div><div class="plank"></div></section>`;
+  const n = perRow();
+  for (let i = 0; i < list.length; i += n) {
+    html += `<section class="shelf"><i class="side l"></i><i class="side r"></i><div class="row">${list.slice(i, i + n).map(tile).join('')}</div><div class="plank"></div></section>`;
   }
   $('racks').innerHTML = html;
   $('racks').querySelectorAll('img').forEach((img) => img.addEventListener('error', () => img.remove(), { once: true }));
@@ -177,6 +184,7 @@ $('clear').addEventListener('click', () => {
   $('sort').value = 'added'; desc = true; $('dir').textContent = '↓'; render();
 });
 if (window.MOVIES_UPDATED) $('updated').textContent = `Last updated ${window.MOVIES_UPDATED}.`;
+narrow.addEventListener('change', render);
 render();
 </script>
 </body>
