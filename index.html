@@ -1,45 +1,160 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <title>Aadhityaa's Portfolio</title>
-    <link href="style.css" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Catamaran&family=PT+Serif&family=Special+Elite&display=swap" rel="stylesheet">
-  </head>
-  <body class="main">
-    <br>
-    <div class="outerframe">
-      <img src="assets/img/dp.png" alt="Profile picture" class="dp">
-      <h1>Hey. I'm Aadhityaa</<h1>
-      <h3>A professional software Engineer who outperforms stress by capturing frames,<br>enhancing the small businesses through logo design, editing photos and videos.<br>
-      Apart from these, I also enjoy charcoal sketching and creating illustrations. <br>And I create memes on social media.<br><br>
-      For enquiries : aadhi1995@gmail.com</h3>
-      <br><br>
-      <div class="options">
-        <a href="resume.html">
-        <div class="resume" id="cr1">
-          <h4>Left Brain</h4>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aadhityaa · Photography and sketches</title>
+<meta name="claude:search" content="A freelance portfolio website for a photographer and charcoal sketch artist. Visitors scroll through full-screen sections that zoom in and out in 3D: an introduction, an about section, a sketch gallery, a photography gallery, a timeline of personal photos, commission terms and contact details. Bright mango, teal, coral and blue colour fields with large bold type.">
+<meta name="description" content="Aadhityaa: photographer and charcoal artist from Chennai, open for freelance photography and portrait commissions.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="#home" data-go="home">Aadhityaa</a>
+  <nav id="nav" aria-label="Sections"></nav>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</header>
+
+<div class="track" id="track"></div>
+
+<div class="stage" id="stage">
+  <div class="world" id="world">
+
+    <section class="layer" id="home" data-bg="#ffc145" data-ink="#1d1a39" data-label="Home">
+      <div class="wrap hero">
+        <div class="hero-text">
+          <p class="kicker">Photographer and sketch artist, Chennai</p>
+          <h1>Light caught on camera, faces drawn in charcoal.</h1>
+          <p class="lead">I shoot portraits and everyday moments, and I draw detailed charcoal and graphite portraits from your photos. Open for freelance work.</p>
+          <div class="cta">
+            <a class="btn" href="#sketches" data-go="sketches">See my work</a>
+            <a class="btn ghost" href="#commissions" data-go="commissions">Commission me</a>
+          </div>
         </div>
-        </a>
-        <a href="creative.html">
-        <div class="hobby" id="cr1">
-          <h4>Right Brain</h4>
+        <div class="fan" aria-hidden="true">
+          <img src="img/web/photo/img_0657-1.jpg" alt="">
+          <img src="img/charcoal/tony-stark.jpg" alt="">
+          <img src="img/hero.jpg" alt="">
         </div>
-        </a>
-        <br><br>
-        <a href="https://www.buymeacoffee.com/Aadhityaa" target="_blank">
-        <div class="coffee" id="cr1">
-          <h4>Buy me coffee?</h4>
-        </div>
-        </a>
-        <!--
-        <a href="valentine2026.html">
-          <div class="mash" id="cr1">
-            <h4>Click here to open the secret chamber!!</h4>
-          </div> -->
-        </a>
       </div>
+      <p class="hint" aria-hidden="true">Scroll to fly through</p>
+    </section>
+
+    <section class="layer" id="about" data-bg="#0f7c7a" data-ink="#fffaf0" data-label="About">
+      <div class="wrap about">
+        <figure class="portrait"><img src="img/me.jpg" alt="Portrait of Aadhityaa"></figure>
+        <div>
+          <h2>Hi, I'm Aadhityaa.</h2>
+          <p class="lead">I'm a self-taught artist from Chennai who works in two mediums that ask for the same patience. With charcoal and graphite I build portraits slowly, shadow first, until a face feels like it could breathe. With a camera I look for small, quiet moments: light through a window grille, a weathered hand, a storm rolling in over the sea. Whether it's a portrait for someone you love or photographs of your day, I bring the same eye for light and detail to every piece.</p>
+          <ul class="facts">
+            <li><b>Kid</b>drawing since I was one</li>
+            <li><b>2014</b>capturing moments since</li>
+            <li><b>Chennai</b>based, works anywhere</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="layer gal" id="sketches" data-bg="#fff1dc" data-ink="#1d1a39" data-label="Sketches" data-set="sketches">
+      <div class="wrap gtitle">
+        <h2>Sketches</h2>
+        <p class="lead">Charcoal and graphite portraits, drawn by hand. I have been drawing since I was a kid. Scroll on and they'll come to you.</p>
+        <div class="grid paper" id="sketchGrid"></div>
+      </div>
+    </section>
+
+    <section class="layer gal" id="photography" data-bg="#1d1a39" data-ink="#fff4e0" data-label="Photography" data-set="photos">
+      <div class="wrap gtitle">
+        <h2>Photography</h2>
+        <p class="lead">Portraits in natural light. Keep scrolling and they will fly past you. Click any one to see it full size.</p>
+        <div class="grid" id="photoGrid"></div>
+      </div>
+    </section>
+
+    <section class="layer gal" id="captures" data-bg="#0f7c7a" data-ink="#fffaf0" data-label="Captures" data-set="captures">
+      <div class="wrap gtitle">
+        <h2>Captures</h2>
+        <p class="lead" id="capLead">Every capture since 2013, newest first. Scroll on to travel back in time.</p>
+        <div class="grid" id="capGrid"></div>
+      </div>
+    </section>
+
+    <section class="layer" id="commissions" data-bg="#ff6b6b" data-ink="#1d1a39" data-label="Commissions">
+      <div class="wrap comm">
+        <div>
+          <h2>Commissioned work</h2>
+          <div class="services" id="services"></div>
+        </div>
+        <div class="terms">
+          <h3>How it works</h3>
+          <ol id="steps"></ol>
+          <p class="small">Standard terms. Prices are quoted per project, based on size, number of faces or hours of shooting.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="layer" id="movies" hidden data-bg="#3a4fd8" data-ink="#ffffff" data-label="Movies">
+      <div class="wrap movies">
+        <div class="strip" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <div>
+          <h2>Movie collection</h2>
+          <p class="lead">A home for the movie websites I build. The first ones are on the way.</p>
+          <a class="btn" href="movies/">Open the collection</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="layer" id="contact" data-bg="#ffc145" data-ink="#1d1a39" data-label="Contact">
+      <div class="wrap contact">
+        <div>
+          <h2>Let's make something.</h2>
+          <p class="lead">Tell me what you'd like drawn or photographed, and when you need it. I usually reply within a day.</p>
+          <a class="mail" id="mail" href="#"></a>
+          <ul class="insta" id="insta"></ul>
+        </div>
+        <form class="form" id="form">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" required autocomplete="name">
+          <label for="f-type">What do you need?</label>
+          <select id="f-type" name="type">
+            <option>Charcoal or graphite portrait</option>
+            <option>Photography</option>
+            <option>Something else</option>
+          </select>
+          <label for="f-msg">Details</label>
+          <textarea id="f-msg" name="msg" rows="4" placeholder="Size, number of people, date, references..."></textarea>
+          <button class="btn" type="submit">Write the email</button>
+          <p class="small" id="formNote" role="status"></p>
+        </form>
+      </div>
+      <footer class="foot">© <span id="year"></span> Aadhityaa · Chennai</footer>
+    </section>
+
+  </div>
+</div>
+
+<div class="dots" id="dots" aria-hidden="true"></div>
+<div class="yearbadge" id="yearBadge" aria-live="polite"></div>
+
+<dialog class="viewer" id="viewer" aria-label="Image viewer">
+  <img id="vImg" alt="">
+  <div class="vbar">
+    <p id="vCap"></p>
+    <div>
+      <button type="button" id="vPrev">Previous</button>
+      <button type="button" id="vNext">Next</button>
+      <button type="button" id="vClose">Close</button>
     </div>
-  </body>
+  </div>
+</dialog>
+
+<script src="js/content.js"></script>
+<script src="js/captures.js"></script>
+<script src="js/main.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
 </html>
