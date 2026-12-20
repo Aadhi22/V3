@@ -24,7 +24,8 @@ a{color:inherit}
 
 /* 3d stage */
 .stage{position:fixed;inset:0;perspective:1000px;perspective-origin:50% 50%;overflow:hidden}
-.world{position:absolute;inset:0;transform-style:preserve-3d}
+.world{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
+.layer.on:not(.gal),.card.on{pointer-events:auto}
 .layer{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--bar) + 8px) clamp(16px,4vw,48px) 24px;will-change:transform,opacity;backface-visibility:hidden;color:var(--ink)}
 .layer:not(.on){pointer-events:none}
 .wrap{width:100%;max-width:1240px;margin:0 auto}
