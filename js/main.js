@@ -6,7 +6,7 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 /* ---------- content ---------- */
 const sets = {
-  photos: S.photos.map(([f, t]) => ({ src: `img/web/photo/${f}`, title: '', meta: '' })),
+  photos: (window.PHOTOS || []).map((f) => ({ src: `img/web/photo/${f}`, title: '', meta: '' })),
   sketches: S.sketches.map(([f, t, m]) => ({ src: `img/charcoal/${f}.jpg`, title: t, meta: m })),
   captures: [],
 };

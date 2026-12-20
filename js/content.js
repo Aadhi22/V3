@@ -1,5 +1,5 @@
 // Edit this file to change the site's text, links and pictures.
-// Pictures live in img/photo and img/charcoal. Add a file there, then add a line below.
+// Photos and captures are listed automatically by update-site.bat. Sketches: add a file to img/charcoal and a line below.
 
 window.SITE = {
   email: 'aadhi1995@gmail.com',
@@ -9,52 +9,6 @@ window.SITE = {
     { handle: 'the.epic_22', label: 'Personal' },
   ],
 
-  // Photography: web-size copies live in img/web/photo. Add a title in the second slot if you like.
-  photos: [
-    ['deepak1.jpg', 'Deepak'],
-    ['deepak2.jpg', 'Deepak'],
-    ['deepak3.jpg', 'Deepak'],
-    ['deepak4.jpg', 'Deepak'],
-    ['deepak5.jpg', 'Deepak'],
-    ['deepak6.jpg', 'Deepak'],
-    ['deepak7.jpg', 'Deepak'],
-    ['deepak8.jpg', 'Deepak'],
-    ['deepak9.jpg', 'Deepak'],
-    ['deepak10.jpg', 'Deepak'],
-    ['deepak11.jpg', 'Deepak'],
-    ['deepak12.jpg', 'Deepak'],
-    ['deepak13.jpg', 'Deepak'],
-    ['deepak14.jpg', 'Deepak'],
-    ['img_0657-1.jpg', ''],
-    ['img_1133-01.jpg', ''],
-    ['img_1232-01.jpg', ''],
-    ['img_1245-01.jpg', ''],
-    ['img_1250-01.jpg', ''],
-    ['img_1261-01.jpg', ''],
-    ['img_1298-01.jpg', ''],
-    ['img_1345-01.jpg', ''],
-    ['img_1360-01.jpg', ''],
-    ['img_1366-01.jpg', ''],
-    ['img_1375-01.jpg', ''],
-    ['img_1404-01.jpg', ''],
-    ['img_1409-01.jpg', ''],
-    ['img_1426-01.jpg', ''],
-    ['p1023461-1.jpg', ''],
-    ['p1033478-1.jpg', ''],
-    ['p1033483-1.jpg', ''],
-    ['p1033508-1.jpg', ''],
-    ['p1033509-1.jpg', ''],
-    ['p1033557.jpg', ''],
-    ['p1033766.jpg', ''],
-    ['p1033775.jpg', ''],
-    ['p1033783.jpg', ''],
-    ['p1033957.jpg', ''],
-    ['p1034172.jpg', ''],
-    ['p1034337.jpg', ''],
-    ['p1034341.jpg', ''],
-    ['p1034350.jpg', ''],
-    ['thatha.jpg', 'Thatha'],
-  ],
 
   sketches: [
     ['dhoni', 'Dhoni', 'Charcoal, 2021'],
