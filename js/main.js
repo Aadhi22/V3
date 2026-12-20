@@ -52,17 +52,10 @@ layers.forEach((l) => {
   pos += 1;
   const set = l.dataset.set;
   if (!set) return;
-  pos -= 0.35;
+  pos += 0.05; // pictures start once the title has flown past
   sets[set].forEach((w, i) => {
-    if (w.group && sets[set][i - 1]?.group !== w.group) {
-      const m = document.createElement('div');
-      m.className = 'mark';
-      m.style.setProperty('--cink', l.dataset.ink);
-      m.innerHTML = `<b>${esc(w.group.year)}</b><span>${esc(w.group.title || '')}</span>`;
-      world.append(m);
-      items.push({ el: m, at: pos, kind: 'card', gate: sections[sections.length - 1].at - 0.6, x: 0, y: 0, rot: 0 });
-      pos += 0.6;
-    }
+    // a short pause between years; the year itself shows in the corner badge
+    if (w.group && i > 0 && sets[set][i - 1].group !== w.group) pos += 0.3;
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'card' + (set === 'sketches' ? ' paper' : '');
@@ -75,14 +68,14 @@ layers.forEach((l) => {
     world.append(b);
     const side = i % 2 ? 1 : -1;
     items.push({
-      el: b, at: pos, kind: 'card', year: w.group && w.group.year, gate: sections[sections.length - 1].at - 0.6,
+      el: b, at: pos, kind: 'card', year: w.group && w.group.year, gate: sections[sections.length - 1].at + 0.38,
       x: side * (mobile ? 12 + Math.random() * 8 : 20 + Math.random() * 12),
       y: (Math.random() - 0.5) * (mobile ? 26 : 24),
       rot: side * (2 + Math.random() * 5),
     });
     pos += GAPS[set] || GAP;
   });
-  pos += 0.5;
+  pos += 0.8;
 });
 const END = sections[sections.length - 1].at; // camera stops on the last section
 
@@ -153,7 +146,7 @@ const render = (now) => {
     const d = it.at - cam; // >0 ahead of the camera, <0 already passed
     let op;
     if (it.kind === 'layer') op = d < 0 ? 1 + d * 2.4 : 1 - d * 1.7;
-    else if (it.kind === 'card') op = cam < it.gate ? 0 : d < 0 ? 1 + d * 2.6 : 1.2 - d * 0.36;
+    else if (it.kind === 'card') op = Math.min(cam < it.gate ? 0 : (cam - it.gate) / 0.25, d < 0 ? 1 + d * 2.6 : 1.2 - d * 0.36);
     else op = Math.min(d < 0 ? 1 + d * 2 : 1 - d * 0.9, 0.7);
     op = clamp(op, 0, 1);
     if (!flight && it.kind === 'card' && it.el.dataset.src && d < 5 && d > -1) { it.el.querySelector('img').src = it.el.dataset.src; delete it.el.dataset.src; }
@@ -169,7 +162,7 @@ const render = (now) => {
   }
   // year badge while travelling through the Captures timeline
   let yr = '';
-  for (const it of items) if (it.year && it.at - cam > -0.05) { if (it.at - cam < 1.2) yr = it.year; break; }
+  for (const it of items) if (it.year && cam >= it.gate && it.at - cam > -0.05) { if (it.at - cam < 1.2) yr = it.year; break; }
   if (yr !== badge.textContent) badge.textContent = yr;
   badge.classList.toggle('on', !!yr);
   // section colours and the active section
