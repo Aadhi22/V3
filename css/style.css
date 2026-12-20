@@ -148,11 +148,22 @@ a{color:inherit}
   .contact .lead{display:none}
   .form{padding:16px;box-shadow:8px 8px 0 #1d1a39}
   .form textarea{min-height:60px;height:60px}
+  .insta{gap:8px}
+  .insta a{min-height:40px;padding:4px 12px;border-radius:12px;font-size:14px}
+  .insta small{font-size:11px}
+  .mail{margin-bottom:12px}
+  .form label{margin-top:2px;font-size:13px}
+  .form input,.form select{min-height:40px;padding:6px 12px}
   .dots{display:none}
 }
 @media (max-height:700px) and (max-width:900px){
   .services{display:none}
-  .form label[for=f-type],#f-type{display:none}
+  .insta small{display:none}
+  .insta a{min-height:34px}
+  .form{gap:4px;padding:14px}
+  .form textarea{min-height:48px;height:48px}
+  .form .btn{margin-top:8px}
+  .foot{bottom:6px;font-size:11px}
 }
 
 /* no-3d mode: plain stacked page */
