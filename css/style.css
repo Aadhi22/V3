@@ -24,6 +24,7 @@ a{color:inherit}
 
 /* 3d stage */
 .stage{position:fixed;inset:0;perspective:1000px;perspective-origin:50% 50%;overflow:hidden}
+@media (pointer:coarse){.stage{cursor:pointer;-webkit-tap-highlight-color:transparent}}
 .world{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
 .layer.on:not(.gal),.card.on{pointer-events:auto}
 .layer{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--bar) + 8px) clamp(16px,4vw,48px) 24px;will-change:transform,opacity;backface-visibility:hidden;color:var(--ink)}

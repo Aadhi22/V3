@@ -149,6 +149,7 @@ const render = (now) => {
     else if (it.kind === 'card') op = Math.min(cam < it.gate ? 0 : (cam - it.gate) / 0.25, d < 0 ? 1 + d * 2.6 : 1.2 - d * 0.36);
     else op = Math.min(d < 0 ? 1 + d * 2 : 1 - d * 0.9, 0.7);
     op = clamp(op, 0, 1);
+    it.op = op;
     if (!flight && it.kind === 'card' && it.el.dataset.src && d < 5 && d > -1) { it.el.querySelector('img').src = it.el.dataset.src; delete it.el.dataset.src; }
     const show = op > 0.01;
     if (it.shown !== show) { it.el.style.visibility = show ? 'visible' : 'hidden'; it.shown = show; }
@@ -238,8 +239,22 @@ const show = () => {
   $('#vImg').alt = w.title;
   $('#vCap').textContent = [w.title, w.meta].filter((x, j, a) => x && a.indexOf(x) === j).join(' · ');
 };
+// Phones don't always hit-test 3D layers right, so a tap that lands near a photo
+// opens the photo closest to the camera under the finger.
+const pickCard = (e) => {
+  if (flat || flight || e.target.closest('a,button,input,select,textarea,label,form,header,dialog,nav')) return null;
+  let best = null, bestD = Infinity;
+  for (const it of items) {
+    if (it.kind !== 'card' || it.el.tagName !== 'BUTTON' || !it.shown || !(it.op > 0.4)) continue;
+    const d = it.at - cam;
+    if (d < -0.2 || d > 2.2 || d >= bestD) continue;
+    const r = it.el.getBoundingClientRect();
+    if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) { best = it.el; bestD = d; }
+  }
+  return best;
+};
 document.addEventListener('click', (e) => {
-  const b = e.target.closest('button[data-set]');
+  const b = e.target.closest('button[data-set]') || pickCard(e);
   if (!b) return;
   list = sets[b.dataset.set];
   at = Number(b.dataset.i);
