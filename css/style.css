@@ -17,6 +17,7 @@ a{color:inherit}
 #nav{display:flex;gap:4px}
 #nav a{text-decoration:none;padding:8px 12px;border-radius:99px;font-weight:700;font-size:15px}
 #nav a[aria-current]{background:var(--ink);color:var(--bg)}
+#nav a.hub{border:2px solid currentColor;padding:6px 12px;margin-left:4px;white-space:nowrap}
 .menu{display:none;background:var(--ink);color:var(--bg);border:0;border-radius:99px;padding:10px 18px;min-height:44px;font-weight:700;cursor:pointer}
 
 /* scroll track: gives the page its scroll length */
@@ -126,6 +127,7 @@ a{color:inherit}
   #nav{position:absolute;top:var(--bar);right:16px;flex-direction:column;background:var(--ink);padding:10px;border-radius:18px;display:none}
   #nav.open{display:flex}
   #nav a{color:var(--bg)}
+  #nav a.hub{margin:6px 0 0;text-align:center}
   #nav a[aria-current]{background:var(--bg);color:var(--ink)}
   .hero,.about,.movies,.contact,.comm{grid-template-columns:minmax(0,1fr)}
   .fan{height:30vh;order:-1;transform:rotateY(-10deg)}

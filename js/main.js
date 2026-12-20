@@ -99,7 +99,8 @@ const sizeTrack = () => { track.style.height = `${(END + 1) * innerHeight}px`; }
 sizeTrack();
 
 /* ---------- nav, dots ---------- */
-$('#nav').innerHTML = layers.slice(1).map((l) => `<a href="#${l.id}" data-go="${l.id}">${l.dataset.label}</a>`).join('');
+$('#nav').innerHTML = layers.slice(1).map((l) => `<a href="#${l.id}" data-go="${l.id}">${l.dataset.label}</a>`).join('')
+  + '<a class="hub" href="movies/hub/">The Movies Hub</a>'; // its own page, opened only by this link
 $('#dots').innerHTML = layers.map(() => '<i></i>').join('');
 const navLinks = [...document.querySelectorAll('#nav a')];
 const dots = [...document.querySelectorAll('#dots i')];

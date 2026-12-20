@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Movies Hub · Aadhi's collection</title>
+<meta name="description" content="Aadhi's movie and series collection with ratings and reviews.">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--wall:#1c140f;--cream:#fff4e0;--mango:#ffc145;--ink:#1d1a39;--muted:#cdb9a0}
+html{scrollbar-color:#8a5a33 #140e0a}
+body{margin:0;background:
+  radial-gradient(ellipse at 50% -10%,rgba(255,193,69,.16),transparent 60%),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.015) 0 2px,transparent 2px 120px),
+  var(--wall);
+  color:var(--cream);font:15px/1.5 Manrope,system-ui,sans-serif;min-height:100vh}
+a{color:inherit}
+.top{max-width:1500px;margin:0 auto;padding:28px clamp(14px,3vw,36px) 10px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+h1{font:800 clamp(30px,4.6vw,56px)/1 Poppins,sans-serif;margin:0;letter-spacing:-.02em}
+h1 small{display:block;font:600 clamp(13px,1.3vw,16px)/1.4 Manrope,sans-serif;color:var(--muted);letter-spacing:0;margin-top:8px}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;background:var(--mango);color:var(--ink);font-weight:700;text-decoration:none;white-space:nowrap}
+.bar{position:sticky;top:0;z-index:5;background:rgba(20,14,10,.92);backdrop-filter:blur(8px);border-block:1px solid rgba(255,255,255,.08)}
+.controls{max-width:1500px;margin:0 auto;padding:12px clamp(14px,3vw,36px);display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.controls label{display:grid;gap:3px;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.controls input,.controls select,.controls button{font:500 15px Manrope,sans-serif;min-height:40px;padding:6px 12px;border-radius:10px;border:1.5px solid #6b4a30;background:#2a1d14;color:var(--cream)}
+.controls input{width:min(240px,60vw)}
+.controls .yr{display:flex;gap:6px;align-items:center}
+.controls .yr select{width:92px}
+.controls button{cursor:pointer;font-weight:700}
+.controls button:hover{border-color:var(--mango)}
+#dir{min-width:44px}
+#clear{background:transparent}
+.count{margin-left:auto;align-self:center;font-weight:700;font-size:15px}
+.count b{font:800 22px Poppins,sans-serif;color:var(--mango)}
+main{max-width:1500px;margin:0 auto;padding:18px clamp(14px,3vw,36px) 60px}
+.shelf{position:relative;margin:0 0 34px}
+.row{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(6px,1vw,14px);padding:16px clamp(8px,1.2vw,18px) 0;align-items:end;
+  background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.1) 30%,transparent),#2b1c12;border-radius:6px 6px 0 0;box-shadow:inset 0 10px 18px rgba(0,0,0,.45)}
+/* the wooden plank the titles stand on */
+.plank{height:26px;border-radius:3px;position:relative;
+  background:
+    repeating-linear-gradient(178deg,rgba(255,255,255,.05) 0 1px,transparent 1px 5px),
+    repeating-linear-gradient(90deg,rgba(0,0,0,.12) 0 2px,transparent 2px 37px,rgba(255,255,255,.04) 37px 39px,transparent 39px 91px),
+    linear-gradient(180deg,#b07a47 0%,#9a6537 35%,#7c4f2a 70%,#5e3a1e 100%);
+  box-shadow:0 14px 18px -6px rgba(0,0,0,.7),inset 0 2px 0 rgba(255,220,170,.35),inset 0 -3px 0 rgba(0,0,0,.25)}
+.plank::after{content:"";position:absolute;left:0;right:0;top:100%;height:10px;background:linear-gradient(#4a2c16,#2b190c);border-radius:0 0 3px 3px}
+.side{position:absolute;top:0;bottom:-10px;width:clamp(6px,.8vw,12px);background:linear-gradient(90deg,#6e4524,#9a6537,#5e3a1e)}
+.side.l{left:calc(-1 * clamp(6px,.8vw,12px))}.side.r{right:calc(-1 * clamp(6px,.8vw,12px))}
+.tile{display:block;text-decoration:none;color:var(--cream);position:relative;transform-origin:50% 100%;transition:transform .18s}
+.tile:hover,.tile:focus-visible{transform:translateY(-6px) scale(1.04);z-index:2;outline:none}
+.poster{position:relative;aspect-ratio:2/3;border-radius:4px;overflow:hidden;background:linear-gradient(160deg,#3a4fd8,#0f7c7a);box-shadow:0 6px 12px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.08)}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.poster .ph{position:absolute;inset:0;display:grid;place-items:center;padding:8px;text-align:center;font:700 clamp(10px,1vw,13px)/1.2 Poppins,sans-serif;color:#fff}
+.rate{position:absolute;top:5px;right:5px;background:rgba(20,14,10,.85);color:var(--mango);font:800 11px/1 Poppins,sans-serif;padding:4px 6px;border-radius:99px}
+.ser{position:absolute;top:5px;left:5px;background:var(--mango);color:var(--ink);font:800 9px/1 Poppins,sans-serif;padding:4px 5px;border-radius:4px;letter-spacing:.04em}
+.cap{padding:6px 1px 7px;min-height:44px}
+.cap b{display:block;font:700 12px/1.25 Manrope,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cap span{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{text-align:center;padding:60px 10px;color:var(--muted);font-size:17px}
+.foot{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 40px}
+@media (max-width:900px){
+  .shelf{overflow-x:auto;padding-bottom:12px;scrollbar-width:thin}
+  .row,.plank{width:max(100%,1000px)}
+  .side{display:none}
+  .count{margin-left:0;width:100%}
+}
+@media (max-width:600px){
+  .top{padding-top:18px}
+  .back{min-height:36px;padding:0 14px;font-size:13px}
+  .bar{position:static}
+  .controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 14px}
+  .controls label{font-size:10px}
+  .controls label:first-child{grid-column:1/-1}
+  .controls input,.controls select,.controls button{min-height:36px;font-size:14px;padding:4px 8px;width:100%}
+  .controls .yr select{width:50%}
+  .count{grid-column:1/-1;font-size:14px}
+  .row,.plank{width:880px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>The Movies Hub<small>Aadhi's collection · time travel isn't possible yet, so I travel through cinema</small></h1>
+  <a class="back" href="../../">Back to the portfolio</a>
+</header>
+
+<div class="bar">
+  <form class="controls" id="controls" onsubmit="return false">
+    <label>Search<input id="q" type="search" placeholder="Movie or series name" autocomplete="off"></label>
+    <label>Rating<select id="rate"><option value="">Any</option></select></label>
+    <label>Language<select id="lang"><option value="">All</option></select></label>
+    <label>Year<span class="yr"><select id="from" aria-label="From year"></select><select id="to" aria-label="To year"></select></span></label>
+    <label>Sort by<select id="sort">
+      <option value="added">Recently added</option>
+      <option value="name">Name</option>
+      <option value="rating">Rating</option>
+      <option value="language">Language</option>
+      <option value="year">Year of release</option>
+    </select></label>
+    <button type="button" id="dir" title="Reverse the order" aria-label="Reverse the order">↓</button>
+    <button type="button" id="clear">Clear</button>
+    <div class="count" id="count" aria-live="polite"></div>
+  </form>
+</div>
+
+<main id="racks"></main>
+<p class="foot">Click any title to read my review on Nokio. <span id="updated"></span></p>
+
+<script src="movies.js"></script>
+<script>
+const ALL = window.MOVIES || [];
+const PER_ROW = 10;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const safeUrl = (u) => (/^https:\/\//.test(u) ? u : '');
+// smaller poster from the image CDN when it supports it
+const small = (p) => (p && p.includes('media-amazon.com') ? p.replace(/\._V1_.*\.jpg$/, '._V1_SX300.jpg') : p);
+
+// fill the filter options from the data
+const langs = {};
+ALL.forEach((m) => { langs[m.l] = (langs[m.l] || 0) + 1; });
+Object.keys(langs).sort().forEach((l) => $('lang').insertAdjacentHTML('beforeend', `<option value="${esc(l)}">${esc(l)} (${langs[l]})</option>`));
+[5, 4.5, 4, 3.5, 3, 2.5, 2, 1].forEach((r) => $('rate').insertAdjacentHTML('beforeend', `<option value="${r}">${r === 5 ? '5 only' : r + ' and above'}</option>`));
+const years = ALL.map((m) => m.y).filter(Boolean);
+const minY = Math.min(...years), maxY = Math.max(...years);
+for (let y = maxY; y >= minY; y--) {
+  $('from').insertAdjacentHTML('beforeend', `<option${y === minY ? ' selected' : ''}>${y}</option>`);
+  $('to').insertAdjacentHTML('beforeend', `<option${y === maxY ? ' selected' : ''}>${y}</option>`);
+}
+
+let desc = true; // the default sort (recently added) shows newest first
+const defaultDesc = { added: true, rating: true, year: true, name: false, language: false };
+const cmp = {
+  added: (a, b) => a.a.localeCompare(b.a),
+  name: (a, b) => a.n.localeCompare(b.n, undefined, { sensitivity: 'base', numeric: true }),
+  rating: (a, b) => a.r - b.r || b.n.localeCompare(a.n),
+  language: (a, b) => a.l.localeCompare(b.l) || b.n.localeCompare(a.n),
+  year: (a, b) => a.y - b.y || a.n.localeCompare(b.n),
+};
+
+const tile = (m) => {
+  const p = small(safeUrl(m.p || ''));
+  return `<a class="tile" href="${esc(safeUrl(m.u))}" target="_blank" rel="noopener" title="${esc(m.n)} (${m.y}) · ${m.r}★${m.c ? ' · ' + esc(m.c) : ''}">
+    <div class="poster"><span class="ph">${esc(m.n)}</span>${p ? `<img src="${esc(p)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}
+      <span class="rate">★ ${m.r}</span>${m.t === 'Series' ? '<span class="ser">SERIES</span>' : ''}</div>
+    <div class="cap"><b>${esc(m.n)}</b><span>${m.y} · ${esc(m.l)}</span></div></a>`;
+};
+
+const render = () => {
+  const q = $('q').value.trim().toLowerCase();
+  const r = parseFloat($('rate').value) || 0;
+  const l = $('lang').value;
+  let f = +$('from').value, t = +$('to').value;
+  if (f > t) [f, t] = [t, f];
+  const key = $('sort').value;
+  const list = ALL.filter((m) => (!q || m.n.toLowerCase().includes(q)) && m.r >= r && (!l || m.l === l) && m.y >= f && m.y <= t)
+    .sort((a, b) => (desc ? -1 : 1) * cmp[key](a, b));
+  $('count').innerHTML = list.length === ALL.length ? `<b>${ALL.length}</b> titles` : `Showing <b>${list.length}</b> of ${ALL.length} titles`;
+  if (!list.length) { $('racks').innerHTML = '<p class="empty">Nothing matches these filters. Try clearing them.</p>'; return; }
+  let html = '';
+  for (let i = 0; i < list.length; i += PER_ROW) {
+    html += `<section class="shelf"><i class="side l"></i><i class="side r"></i><div class="row">${list.slice(i, i + PER_ROW).map(tile).join('')}</div><div class="plank"></div></section>`;
+  }
+  $('racks').innerHTML = html;
+  $('racks').querySelectorAll('img').forEach((img) => img.addEventListener('error', () => img.remove(), { once: true }));
+};
+
+$('dir').addEventListener('click', () => { desc = !desc; $('dir').textContent = desc ? '↓' : '↑'; render(); });
+$('sort').addEventListener('change', () => { desc = defaultDesc[$('sort').value]; $('dir').textContent = desc ? '↓' : '↑'; render(); });
+['q', 'rate', 'lang', 'from', 'to'].forEach((id) => $(id).addEventListener('input', render));
+$('clear').addEventListener('click', () => {
+  $('q').value = ''; $('rate').value = ''; $('lang').value = ''; $('from').value = minY; $('to').value = maxY;
+  $('sort').value = 'added'; desc = true; $('dir').textContent = '↓'; render();
+});
+if (window.MOVIES_UPDATED) $('updated').textContent = `Last updated ${window.MOVIES_UPDATED}.`;
+render();
+</script>
+</body>
+</html>

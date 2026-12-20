@@ -2,3 +2,6 @@ originals/
 # full-size drop folders: the site uses the web-size copies in img/web
 img/photo/
 img/captures/
+# your movies spreadsheet stays on your computer
+*.ods
+.~lock.*
