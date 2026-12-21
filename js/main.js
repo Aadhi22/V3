@@ -36,12 +36,10 @@ $('#capGrid').innerHTML = grid('captures');
    Everything in the world sits at a depth "at", measured in screens of scrolling.
    A section takes one screen. A gallery section is followed by its pictures, GAP apart. */
 const mobile = innerWidth < 700;
-// Pictures come in small rows that sit side by side at the same depth, so they never cover each other.
-// PER = pictures in a row, STEP = depth between rows (screens of scrolling).
-const PER = { captures: mobile ? 2 : 3 };
-const PER_DEFAULT = 2;
-const STEP = { captures: 0.5 };
-const STEP_DEFAULT = 0.6;
+// Pictures come in small grids that sit at the same depth, so they never cover each other:
+// 8 at a time on a computer (4 x 2), 6 on a phone (2 x 3). STEP = depth between grids.
+const GRID = mobile ? { cols: 2, rows: 3, w: 'min(36vw, 14vh)', sx: 44, sy: 28 } : { cols: 4, rows: 2, w: 'min(16vw, 21vh)', sx: 21, sy: 41 };
+const STEP = 0.6;
 const DEPTH = 1500; // px of 3D depth per screen of scrolling
 const world = $('#world');
 const layers = [...document.querySelectorAll('.layer')].filter((l) => !l.hidden);
@@ -57,13 +55,11 @@ layers.forEach((l) => {
   const set = l.dataset.set;
   if (!set) return;
   pos += 0.05; // pictures start once the title has flown past
-  const per = PER[set] || PER_DEFAULT;
-  const width = mobile ? 42 : per === 3 ? 22 : 30; // vw
-  const spread = mobile ? 46 : per === 3 ? 25 : 36; // vw between centres
+  const per = GRID.cols * GRID.rows;
   let slot = 0;
   sets[set].forEach((w, i) => {
-    // a new year starts a new row after a short pause; the year shows in the corner badge
-    if (w.group && i > 0 && sets[set][i - 1].group !== w.group) { if (slot) pos += STEP[set] || STEP_DEFAULT; slot = 0; pos += 0.3; }
+    // a new year starts a new grid after a short pause; the year shows in the corner badge
+    if (w.group && i > 0 && sets[set][i - 1].group !== w.group) { if (slot) pos += STEP; slot = 0; pos += 0.3; }
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'card' + (set === 'sketches' ? ' paper' : '');
@@ -71,24 +67,26 @@ layers.forEach((l) => {
     b.dataset.i = i;
     b.setAttribute('aria-label', `Open ${w.title}`);
     b.style.setProperty('--cink', l.dataset.ink);
-    b.style.width = `min(${width}vw, ${mobile ? 40 : 52}vh)`;
+    b.style.width = GRID.w;
     b.innerHTML = `<img alt="${esc(w.title || 'Photograph')}">${w.title ? `<span>${esc(w.title)}</span>` : ''}`;
     b.dataset.src = w.src; // loaded only when it comes close
     world.append(b);
-    // how many pictures share this row (the last row of a year or set may be short)
-    let inRow = 1;
-    while (inRow < per - slot && sets[set][i + inRow] && sets[set][i + inRow].group === w.group) inRow++;
-    const rowSize = slot + inRow;
+    // how many pictures share this grid (the last one of a year or set may be short), so it stays centred
+    let n = slot + 1;
+    while (n < per && sets[set][i + n - slot] && sets[set][i + n - slot].group === w.group) n++;
+    const rowsUsed = Math.ceil(n / GRID.cols);
+    const row = Math.floor(slot / GRID.cols), col = slot % GRID.cols;
+    const inRow = row < rowsUsed - 1 ? GRID.cols : n - row * GRID.cols;
     items.push({
       el: b, at: pos, kind: 'card', year: w.group && w.group.year, gate: sections[sections.length - 1].at + 0.38,
-      x: (slot - (rowSize - 1) / 2) * spread,
-      y: (Math.random() - 0.5) * (mobile ? 6 : 8),
-      rot: (Math.random() - 0.5) * 5,
+      x: (col - (inRow - 1) / 2) * GRID.sx,
+      y: (row - (rowsUsed - 1) / 2) * GRID.sy,
+      rot: (Math.random() - 0.5) * 4,
     });
     slot++;
-    if (slot === per) { slot = 0; pos += STEP[set] || STEP_DEFAULT; }
+    if (slot === per) { slot = 0; pos += STEP; }
   });
-  if (slot) pos += STEP[set] || STEP_DEFAULT;
+  if (slot) pos += STEP;
   pos += 0.8;
 });
 const END = sections[sections.length - 1].at; // camera stops on the last section
