@@ -37,9 +37,18 @@ $('#capGrid').innerHTML = grid('captures');
    A section takes one screen. A gallery section is followed by its pictures, GAP apart. */
 const mobile = innerWidth < 700;
 // Pictures come in small grids that sit at the same depth, so they never cover each other:
-// 8 at a time on a computer (4 x 2), 6 on a phone (2 x 3). STEP = depth between grids.
-const GRID = mobile ? { cols: 2, rows: 3, w: 'min(36vw, 14vh)', sx: 44, sy: 28 } : { cols: 4, rows: 2, w: 'min(16vw, 21vh)', sx: 21, sy: 41 };
-const STEP = 0.6;
+// 8 at a time on a computer (4 x 2), 6 on a phone (2 x 3). Every picture gets the same 4:5 frame,
+// sized so the grid fills the screen as it arrives (FILL = its scale then, from the 3D perspective).
+const GRID = mobile ? { cols: 2, rows: 3 } : { cols: 4, rows: 2 };
+const FILL = 0.78, GUT = mobile ? 10 : 16; // gap between pictures, px
+const cellSize = (label) => {
+  const availW = (innerWidth * 0.96) / FILL, availH = (innerHeight - (mobile ? 150 : 140)) / FILL;
+  const byW = (availW - GUT * (GRID.cols - 1)) / GRID.cols;
+  const byH = ((availH - GUT * (GRID.rows - 1)) / GRID.rows - label) / 1.25;
+  const w = Math.floor(Math.min(byW, byH));
+  return { w, h: Math.round(w * 1.25) + label };
+};
+const STEP = 0.45;
 const DEPTH = 1500; // px of 3D depth per screen of scrolling
 const world = $('#world');
 const layers = [...document.querySelectorAll('.layer')].filter((l) => !l.hidden);
@@ -67,7 +76,8 @@ layers.forEach((l) => {
     b.dataset.i = i;
     b.setAttribute('aria-label', `Open ${w.title}`);
     b.style.setProperty('--cink', l.dataset.ink);
-    b.style.width = GRID.w;
+    const cell = cellSize(sets[set].some((x) => x.title) ? 26 : 0);
+    b.style.width = cell.w + 'px';
     b.innerHTML = `<img alt="${esc(w.title || 'Photograph')}">${w.title ? `<span>${esc(w.title)}</span>` : ''}`;
     b.dataset.src = w.src; // loaded only when it comes close
     world.append(b);
@@ -79,9 +89,9 @@ layers.forEach((l) => {
     const inRow = row < rowsUsed - 1 ? GRID.cols : n - row * GRID.cols;
     items.push({
       el: b, at: pos, kind: 'card', year: w.group && w.group.year, gate: sections[sections.length - 1].at + 0.38,
-      x: (col - (inRow - 1) / 2) * GRID.sx,
-      y: (row - (rowsUsed - 1) / 2) * GRID.sy,
-      rot: (Math.random() - 0.5) * 4,
+      x: (col - (inRow - 1) / 2) * (cell.w + GUT),
+      y: (row - (rowsUsed - 1) / 2) * (cell.h + GUT),
+      rot: (Math.random() - 0.5) * 1.5, unit: 'px',
     });
     slot++;
     if (slot === per) { slot = 0; pos += STEP; }
@@ -160,7 +170,7 @@ const render = (now) => {
     const d = it.at - cam; // >0 ahead of the camera, <0 already passed
     let op;
     if (it.kind === 'layer') op = d < 0 ? 1 + d * 2.4 : 1 - d * 1.7;
-    else if (it.kind === 'card') op = Math.min(cam < it.gate ? 0 : (cam - it.gate) / 0.25, d < 0 ? 1 + d * 6 : (0.55 - d) / 0.35); // only the row in front is shown
+    else if (it.kind === 'card') op = Math.min(cam < it.gate ? 0 : (cam - it.gate) / 0.25, d < 0.08 ? 1 + (d - 0.08) * 6 : (0.55 - d) / 0.3); // only the grid in front is shown
     else op = Math.min(d < 0 ? 1 + d * 2 : 1 - d * 0.9, 0.7);
     op = clamp(op, 0, 1);
     it.op = op;
@@ -172,7 +182,7 @@ const render = (now) => {
     it.el.style.opacity = op.toFixed(3);
     it.el.style.transform = it.kind === 'layer'
       ? `translate3d(0,0,${z.toFixed(1)}px)`
-      : `translate3d(calc(-50% + ${it.x}vw),calc(-50% + ${it.y}vh),${z.toFixed(1)}px) rotate(${(it.rot + (it.kind === 'shape' ? cam * 40 : 0)).toFixed(2)}deg)`;
+      : `translate3d(calc(-50% + ${it.x}${it.unit || 'vw'}),calc(-50% + ${it.y}${it.unit || 'vh'}),${z.toFixed(1)}px) rotate(${(it.rot + (it.kind === 'shape' ? cam * 40 : 0)).toFixed(2)}deg)`;
     if (it.kind === 'card' && it.el.tagName === 'BUTTON') it.el.classList.toggle('on', d > -0.15 && d < 0.45 && !flight);
   }
   // year badge while travelling through the Captures timeline

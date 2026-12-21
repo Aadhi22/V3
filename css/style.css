@@ -66,9 +66,9 @@ a{color:inherit}
 .gtitle .lead{margin-inline:auto}
 .gtitle h2{font-size:clamp(44px,9vw,128px)}
 .card{position:absolute;left:50%;top:50%;width:clamp(220px,30vw,440px);margin:0;padding:0;border:0;background:none;cursor:zoom-in;will-change:transform,opacity;backface-visibility:hidden}
-.card img{width:100%;border-radius:12px;box-shadow:0 30px 60px -24px rgba(0,0,0,.65)}
-.card.paper img{background:#fff;padding:10px;border-radius:4px}
-.card span{display:block;margin-top:8px;font-weight:700;font-size:14px;text-align:left;color:var(--cink)}
+.card img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:12px;box-shadow:0 30px 60px -24px rgba(0,0,0,.65)}
+.card.paper img{background:#fff;padding:10px;border-radius:4px;object-fit:contain}
+.card span{display:block;margin-top:8px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;font-size:14px;text-align:left;color:var(--cink)}
 .card:not(.on){pointer-events:none}
 .grid{display:none}
 .mark{position:absolute;left:50%;top:50%;text-align:center;color:var(--cink);pointer-events:none;will-change:transform,opacity;white-space:nowrap}
