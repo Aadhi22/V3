@@ -40,7 +40,9 @@ a{color:inherit}
 .btn:hover{transform:translateY(-2px)}
 .btn.ghost{background:transparent;color:var(--ink)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
-.hint{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-weight:700;font-size:14px;animation:bob 2s ease-in-out infinite}
+.hint{position:fixed;bottom:16px;left:0;right:0;width:max-content;margin-inline:auto!important;z-index:15;margin:0;padding:6px 14px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:700;font-size:13px;white-space:nowrap;pointer-events:none;transition:opacity .4s;animation:bob 2s ease-in-out infinite}
+.hint::after{content:' ↓'}
+.hint.off{opacity:0}
 @keyframes bob{50%{transform:translateY(6px)}}
 
 /* hero */

@@ -36,8 +36,12 @@ $('#capGrid').innerHTML = grid('captures');
    Everything in the world sits at a depth "at", measured in screens of scrolling.
    A section takes one screen. A gallery section is followed by its pictures, GAP apart. */
 const mobile = innerWidth < 700;
-const GAP = mobile ? 0.55 : 0.42;
-const GAPS = { captures: mobile ? 0.22 : 0.17 }; // the long timeline moves faster
+// Pictures come in small rows that sit side by side at the same depth, so they never cover each other.
+// PER = pictures in a row, STEP = depth between rows (screens of scrolling).
+const PER = { captures: mobile ? 2 : 3 };
+const PER_DEFAULT = 2;
+const STEP = { captures: 0.5 };
+const STEP_DEFAULT = 0.6;
 const DEPTH = 1500; // px of 3D depth per screen of scrolling
 const world = $('#world');
 const layers = [...document.querySelectorAll('.layer')].filter((l) => !l.hidden);
@@ -53,9 +57,13 @@ layers.forEach((l) => {
   const set = l.dataset.set;
   if (!set) return;
   pos += 0.05; // pictures start once the title has flown past
+  const per = PER[set] || PER_DEFAULT;
+  const width = mobile ? 42 : per === 3 ? 22 : 30; // vw
+  const spread = mobile ? 46 : per === 3 ? 25 : 36; // vw between centres
+  let slot = 0;
   sets[set].forEach((w, i) => {
-    // a short pause between years; the year itself shows in the corner badge
-    if (w.group && i > 0 && sets[set][i - 1].group !== w.group) pos += 0.3;
+    // a new year starts a new row after a short pause; the year shows in the corner badge
+    if (w.group && i > 0 && sets[set][i - 1].group !== w.group) { if (slot) pos += STEP[set] || STEP_DEFAULT; slot = 0; pos += 0.3; }
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'card' + (set === 'sketches' ? ' paper' : '');
@@ -63,18 +71,24 @@ layers.forEach((l) => {
     b.dataset.i = i;
     b.setAttribute('aria-label', `Open ${w.title}`);
     b.style.setProperty('--cink', l.dataset.ink);
+    b.style.width = `min(${width}vw, ${mobile ? 40 : 52}vh)`;
     b.innerHTML = `<img alt="${esc(w.title || 'Photograph')}">${w.title ? `<span>${esc(w.title)}</span>` : ''}`;
     b.dataset.src = w.src; // loaded only when it comes close
     world.append(b);
-    const side = i % 2 ? 1 : -1;
+    // how many pictures share this row (the last row of a year or set may be short)
+    let inRow = 1;
+    while (inRow < per - slot && sets[set][i + inRow] && sets[set][i + inRow].group === w.group) inRow++;
+    const rowSize = slot + inRow;
     items.push({
       el: b, at: pos, kind: 'card', year: w.group && w.group.year, gate: sections[sections.length - 1].at + 0.38,
-      x: side * (mobile ? 12 + Math.random() * 8 : 20 + Math.random() * 12),
-      y: (Math.random() - 0.5) * (mobile ? 26 : 24),
-      rot: side * (2 + Math.random() * 5),
+      x: (slot - (rowSize - 1) / 2) * spread,
+      y: (Math.random() - 0.5) * (mobile ? 6 : 8),
+      rot: (Math.random() - 0.5) * 5,
     });
-    pos += GAPS[set] || GAP;
+    slot++;
+    if (slot === per) { slot = 0; pos += STEP[set] || STEP_DEFAULT; }
   });
+  if (slot) pos += STEP[set] || STEP_DEFAULT;
   pos += 0.8;
 });
 const END = sections[sections.length - 1].at; // camera stops on the last section
@@ -116,6 +130,7 @@ const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const mix = (a, b, t) => { const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',')})`; };
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 const badge = $('#yearBadge');
+const hint = $('#hint');
 const target = () => clamp(scrollY / innerHeight, 0, END);
 
 const go = (id) => {
@@ -147,7 +162,7 @@ const render = (now) => {
     const d = it.at - cam; // >0 ahead of the camera, <0 already passed
     let op;
     if (it.kind === 'layer') op = d < 0 ? 1 + d * 2.4 : 1 - d * 1.7;
-    else if (it.kind === 'card') op = Math.min(cam < it.gate ? 0 : (cam - it.gate) / 0.25, d < 0 ? 1 + d * 2.6 : 1.2 - d * 0.36);
+    else if (it.kind === 'card') op = Math.min(cam < it.gate ? 0 : (cam - it.gate) / 0.25, d < 0 ? 1 + d * 6 : (0.55 - d) / 0.35); // only the row in front is shown
     else op = Math.min(d < 0 ? 1 + d * 2 : 1 - d * 0.9, 0.7);
     op = clamp(op, 0, 1);
     it.op = op;
@@ -160,13 +175,17 @@ const render = (now) => {
     it.el.style.transform = it.kind === 'layer'
       ? `translate3d(0,0,${z.toFixed(1)}px)`
       : `translate3d(calc(-50% + ${it.x}vw),calc(-50% + ${it.y}vh),${z.toFixed(1)}px) rotate(${(it.rot + (it.kind === 'shape' ? cam * 40 : 0)).toFixed(2)}deg)`;
-    if (it.kind === 'card' && it.el.tagName === 'BUTTON') it.el.classList.toggle('on', d > -0.15 && d < 1.6 && !flight);
+    if (it.kind === 'card' && it.el.tagName === 'BUTTON') it.el.classList.toggle('on', d > -0.15 && d < 0.45 && !flight);
   }
   // year badge while travelling through the Captures timeline
   let yr = '';
   for (const it of items) if (it.year && cam >= it.gate && it.at - cam > -0.05) { if (it.at - cam < 1.2) yr = it.year; break; }
   if (yr !== badge.textContent) badge.textContent = yr;
   badge.classList.toggle('on', !!yr);
+  // the scroll hint: always there until the last section
+  const hintText = cam < 0.3 ? 'Scroll to fly through' : 'Keep scrolling';
+  if (hint.textContent !== hintText) hint.textContent = hintText;
+  hint.classList.toggle('off', cam > END - 0.6);
   // section colours and the active section
   let si = 0;
   for (let i = 0; i < sections.length; i++) if (cam >= sections[i].at - 0.5) si = i;
