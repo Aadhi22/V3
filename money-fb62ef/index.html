@@ -238,7 +238,7 @@
   </div>
 </header>
 
-<input type="file" id="filePick" accept=".ods,application/vnd.oasis.opendocument.spreadsheet" style="display:none">
+<input type="file" id="filePick" style="display:none">
 <div class="phonebar" id="phoneBar"><span>Changes are ready. Save them back to Files, choose the same folder and tap <b>Replace</b>.</span><button class="primary" id="phoneSave" type="button">Save to Files</button></div>
 <div class="banner" id="banner"><span class="grow" id="bannerText"></span><span id="bannerActions"></span></div>
 
@@ -851,6 +851,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   // iPhone / other browsers: work on a copy in memory, then hand it back through Save to Files
   async function useMemFile(file) {
     try {
+      if (!/\.ods$/i.test(file.name)) { banner('bad', 'That file is "' + file.name + '". Please pick Money Manager.ods.'); return; }
       const buf = await file.arrayBuffer();
       state.dir = null; state.mem = { buf };
       state.fileHandle = { name: file.name, kind: 'mem', getFile: async () => new Blob([state.mem.buf]),
