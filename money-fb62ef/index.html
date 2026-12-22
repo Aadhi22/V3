@@ -91,6 +91,7 @@
   .btable tfoot td{font-weight:700;border-bottom:0;border-top:2px solid var(--line)}
   .btable .neg,.btable td.name.neg{color:var(--exp)}
   .diff{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+  .btable .more{display:none}
   .diff.ok{color:var(--inc)} .diff.off{color:#b45309} .diff.none{color:var(--muted);font-weight:500}
 
   .badge{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:9px;background:var(--exp);color:#fff;font-size:11px;margin-left:6px;padding:0 5px}
@@ -212,13 +213,46 @@
     .budt td.bartd:empty{display:none}
     .pbar{width:100%}
     .budt tr.subrow td.name{padding-left:16px}
-    #balTable tr{grid-template-columns:1fr 1fr 1fr;grid-template-areas:"name name calc" "bal fd rd" "act act diff"}
-    #balTable td:nth-child(1){grid-area:name} #balTable td:nth-child(2){grid-area:calc;text-align:right}
+    /* Balances on phone: one compact card per account */
+    #balances .kpis{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+    #balances .kpi{padding:10px 12px;border-top-width:3px;border-radius:12px}
+    #balances .kpi .k{font-size:11px}
+    #balances .kpi .v{font-size:16px;margin-top:3px;white-space:nowrap}
+    #balances .kpi .n{display:none}
+    #balances .card{padding:14px 12px}
+    #balances .card>.head .hint{font-size:12px;margin-bottom:10px}
+    #balances .card>.head .actions,#balances .card>.head>div:last-child{display:flex;gap:8px;width:100%}
+    #balances .card>.head button{flex:1}
+    #balTable tbody{display:block}
+    #balTable tr.grp td{background:none;padding:14px 2px 6px;font-size:11px}
+    #balTable tbody tr:not(.grp){grid-template-columns:1fr 1fr;grid-template-areas:"name diff" "calc calc" "bal bal" "fd rd" "act act";
+      gap:4px 10px;background:var(--soft);border:1px solid var(--line);border-left:4px solid #c3c7d2;border-radius:12px;padding:10px 12px;margin-bottom:8px}
+    #balTable tr.st-ok{border-left-color:var(--inc)!important} #balTable tr.st-off{border-left-color:#f2a600!important}
+    #balTable td:nth-child(1){grid-area:name;align-self:center;font-size:15px}
+    #balTable td:nth-child(2){grid-area:calc;font-size:12px;color:var(--muted);margin-bottom:4px}
+    #balTable td:nth-child(2).neg{color:var(--exp)}
+    #balTable tbody td:nth-child(2)::before{content:"Spreadsheet  ";display:inline;font-weight:500;font-size:12px;white-space:pre}
     #balTable td:nth-child(3){grid-area:bal} #balTable td:nth-child(4){grid-area:fd} #balTable td:nth-child(5){grid-area:rd}
-    #balTable td:nth-child(6){grid-area:act} #balTable td:nth-child(7){grid-area:diff;text-align:right}
-    #balTable tbody td:nth-child(2)::before{content:"Spreadsheet"} #balTable tbody td:nth-child(3)::before{content:"Savings / balance"}
+    #balTable td:nth-child(6){grid-area:act;font-size:12.5px;color:var(--muted);display:none}
+    #balTable tr.multi td:nth-child(6){display:block}
+    #balTable tbody tr.multi td:nth-child(6)::before{content:"Total  ";display:inline;white-space:pre}
+    #balTable td:nth-child(7){grid-area:diff;text-align:right;align-self:center}
+    #balTable td:nth-child(7) .diff{font-size:12px;padding:3px 9px;border-radius:999px;white-space:nowrap}
+    #balTable .diff.ok{background:#e7f6ea} #balTable .diff.off{background:#fff4dc} #balTable .diff.none{display:none}
     #balTable tbody td:nth-child(4)::before{content:"FD"} #balTable tbody td:nth-child(5)::before{content:"RD"}
-    #balTable tbody td:nth-child(6)::before{content:"Actual total"} #balTable tbody td:nth-child(7)::before{content:"Difference"}
+    #balTable tbody td:nth-child(3)::before,#balTable tbody td:nth-child(7)::before{display:none}
+    #balTable tbody td:nth-child(n+3):nth-child(-n+5)::before{font-size:10.5px}
+    #balTable input{text-align:right;padding:9px 11px;background:#fff}
+    #balTable tr.cardrow td:nth-child(4),#balTable tr.cardrow td:nth-child(5),#balTable tr.fold td:nth-child(4),#balTable tr.fold td:nth-child(5){display:none}
+    #balTable .more{display:none;border:0;background:none;color:var(--tr);font-size:12.5px;font-weight:600;padding:6px 0 0}
+    #balTable tr.fold .more{display:inline-block}
+    #balTable tfoot{display:block;margin-top:6px}
+    #balTable tfoot tr{grid-template-columns:auto 1fr;grid-template-areas:"lbl diff" "calc act";background:#1d2333;color:#fff;border-radius:12px;padding:12px 14px;gap:6px 10px}
+    #balTable tfoot td{border:0;color:#fff;font-size:13px}
+    #balTable tfoot td:nth-child(1){grid-area:lbl;font-size:15px} #balTable tfoot td:nth-child(7){grid-area:diff;text-align:right}
+    #balTable tfoot td:nth-child(2){grid-area:calc;color:#aab0c2;font-weight:500} #balTable tfoot td:nth-child(2)::before{content:"Sheet ";display:inline;color:#aab0c2}
+    #balTable tfoot td:nth-child(6){grid-area:act;text-align:right;display:block;color:#fff;font-size:13px} #balTable tfoot td:nth-child(6)::before{content:"Actual ";display:inline;color:#aab0c2;font-weight:500}
+    #balTable tfoot .diff.ok{color:#7ee2a0} #balTable tfoot .diff.off{color:#ffd27a}
     #balTable tfoot td:nth-child(n+3):nth-child(-n+5){display:none}
     #balances .card>.head,#budget .card>.head{flex-direction:column}
     .budt tr.catrow{background:#fafbfd} .budt tr.catrow td{background:transparent}
@@ -1385,7 +1419,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       if (!rows.length) return;
       const g = el('tr', 'grp'); const td = el('td', null, gname); td.colSpan = 7; g.appendChild(td); tb.appendChild(g);
       rows.forEach(row => {
-        const tr = el('tr'); row.tr = tr; row.calc = spreadsheetBalance(row.name);
+        const tr = el('tr', row.card ? 'cardrow' : null); row.tr = tr; row.calc = spreadsheetBalance(row.name);
         const n = el('td', 'name', row.name); if (row.newCol || row.newRow) n.appendChild(el('small', null, 'New on the Balances sheet'));
         tr.appendChild(n); tr.appendChild(el('td', row.calc < 0 ? 'neg' : null, money(row.calc)));
         if (row.card && row.calc < 0) n.classList.add('neg');
@@ -1403,6 +1437,13 @@ https://github.com/nodeca/pako/blob/main/LICENSE
           inp.addEventListener('input', () => { inp.classList.toggle('chg', inp.value.trim() !== inp.dataset.orig); updateBalanceTotals(); });
           td.appendChild(inp); tr.appendChild(td); row.inputs[i] = inp;
         });
+        if (!row.card) {
+          // phone only (hidden on desktop by CSS): FD/RD stay folded away until used
+          if (!hasAmt(row.inputs[1]) && !hasAmt(row.inputs[2])) tr.classList.add('fold');
+          const more = el('button', 'more', '+ FD / RD'); more.type = 'button';
+          more.addEventListener('click', () => { tr.classList.remove('fold'); row.inputs[1].focus(); });
+          tr.children[2].appendChild(more);
+        }
         row.actTd = el('td'); row.diffTd = el('td'); tr.append(row.actTd, row.diffTd); tb.appendChild(tr);
       });
     });
@@ -1410,6 +1451,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     bal.foot.forEach(t => fr.appendChild(t)); tf.appendChild(fr); T.appendChild(tf);
     updateBalanceTotals();
   }
+  function hasAmt(inp) { try { const a = OdsCore.parseAmount(inp.value); return !!(a && a.v); } catch (e) { return !!inp.value.trim(); } }
   function rowActual(row) {
     let total = 0, any = false, err = false;
     (row.card ? [0] : [0, 1, 2]).forEach(i => {
@@ -1426,11 +1468,14 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       const a = rowActual(row); calc += row.calc; if (a.err) bad = true;
       row.inputs.forEach(i => { if (i && i.value.trim() !== i.dataset.orig) changed++; });
       row.actTd.replaceChildren(); row.diffTd.replaceChildren();
-      if (!a.any) { row.actTd.appendChild(el('span', 'na', 'not entered')); row.diffTd.appendChild(el('span', 'diff none', '—')); return; }
+      row.tr.classList.remove('st-ok', 'st-off', 'st-none');
+      row.tr.classList.toggle('multi', !row.card && [1, 2].some(i => hasAmt(row.inputs[i])));
+      if (!a.any) { row.tr.classList.add('st-none'); row.actTd.appendChild(el('span', 'na', 'not entered')); row.diffTd.appendChild(el('span', 'diff none', '—')); return; }
       act += a.total; withActual++;
       row.actTd.textContent = money(a.total); row.actTd.classList.toggle('neg', a.total < 0);
       if (row.card) row.tr.querySelector('td.name').classList.toggle('neg', a.total < 0 || row.calc < 0);
       const d = Math.round((a.total - row.calc) * 100) / 100;
+      row.tr.classList.add(Math.abs(d) < 1 ? 'st-ok' : 'st-off');
       if (Math.abs(d) < 1) { matched++; row.diffTd.appendChild(el('span', 'diff ok', '✓ Matches')); }
       else row.diffTd.appendChild(el('span', 'diff off', '⚠ ' + signed(d)));
     });
